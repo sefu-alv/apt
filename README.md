@@ -1,4 +1,4 @@
-# Personal Ansible Settings
+# Ansible Personal Toolkit
 
 An Ansible playbook for automating my personal Linux development environment and shell configuration.
 
