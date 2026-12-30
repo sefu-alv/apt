@@ -26,6 +26,26 @@ vim.opt.cursorline = true
 require("lazy").setup({
   spec = {
     {
+      "nvim-treesitter/nvim-treesitter",
+      branch = "main",
+      lazy = false,
+      build = ":TSUpdate",
+      config = function()
+        vim.api.nvim_create_autocmd("FileType", {
+          group = vim.api.nvim_create_augroup("WebTreesitter", { clear = true }),
+          pattern = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
+          callback = function(event)
+            local ok, err = pcall(vim.treesitter.start, event.buf)
+            if not ok then
+              vim.notify(tostring(err), vim.log.levels.WARN)
+              return
+            end
+            vim.bo[event.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          end,
+        })
+      end,
+    },
+    {
       "navarasu/onedark.nvim",
       priority = 1000,
       config = function()
